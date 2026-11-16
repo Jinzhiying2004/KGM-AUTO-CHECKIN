@@ -2,9 +2,9 @@ name: 签到
 on:
   schedule:
     # GitHub Actions 的 schedule 只支持 UTC，不支持 timezone 字段。
-    # UTC 17:00 = 北京时间 01:00（次日），触发后随机等待 0-240 分钟再签到，
-    # 实际签到时间落在北京时间 01:00-05:00 之间。
-    - cron: "0 17 * * *"
+    # UTC 17:07 = 北京时间 01:07（次日），触发后随机等待 0-233 分钟再签到，
+    # 实际签到时间落在北京时间 01:07-05:00 之间。
+    - cron: "7 17 * * *"
   workflow_dispatch:
 
 permissions:
@@ -41,7 +41,7 @@ jobs:
       - name: 随机等待（1-5 点间随机签到）
         if: github.event_name == 'schedule'
         run: |
-          DELAY=$((RANDOM % 241))
+          DELAY=$((RANDOM % 234))
           echo "随机等待 ${DELAY} 分钟后签到"
           sleep ${DELAY}m
 
